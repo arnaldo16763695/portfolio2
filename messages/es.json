@@ -234,7 +234,16 @@
     "name": "Tu nombre",
     "email": "Tu correo electrónico",
     "send-your-email": "Escribe tu mensaje",
-    "send": "Enviar"
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "success": "¡Gracias! Tu mensaje fue enviado. Te responderé lo antes posible.",
+    "error": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por WhatsApp o correo.",
+    "rate-limited": "Has enviado varios mensajes seguidos. Espera unos minutos o escríbeme por WhatsApp.",
+    "name-required": "Escribe tu nombre (mínimo 2 caracteres).",
+    "name-long": "El nombre es demasiado largo.",
+    "email-invalid": "Escribe un correo electrónico válido.",
+    "message-short": "El mensaje debe tener al menos 10 caracteres.",
+    "message-long": "El mensaje es demasiado largo (máximo 2000 caracteres)."
   },
   "Footer": {
     "rights": "Todos los derechos reservados."

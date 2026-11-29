@@ -22,7 +22,7 @@ No hay tests. Verifica los cambios con `npm run build` y revisando `/en`, `/es` 
 - next-intl 3 (locales `en`, `es`, `fr`; default `en`)
 - next-themes (clase `dark`, tema por defecto `light`)
 - framer-motion, swiper, react-countup, lucide-react, react-icons
-- react-hook-form + zod instalados pero **aún no usados** en el formulario
+- react-hook-form + zod (formulario de contacto) · resend (envío de correo)
 
 ## Estructura
 
@@ -60,9 +60,9 @@ public/                     # imágenes: hero/, about/, work/, reviews/, contact
 
 - **Este proyecto se despliega en Vercel** (repo GitHub `arnaldo16763695/portfolio2`), hoy en https://portfolio2-sigma-eosin.vercel.app. Push a `main` → producción en Vercel; push a otra rama → deployment de preview.
 - **ajedev.com todavía NO apunta a Vercel**: el registro A apunta a `190.205.42.241` (servidor propio con nginx/1.25.1), que sirve el portafolio antiguo en HTML estático. Para el relanzamiento hay que añadir `ajedev.com` y `www.ajedev.com` como dominios del proyecto en Vercel y cambiar **solo** los registros DNS de `@` y `www`. No tocar los de los subdominios (`food`, `global`, etc.).
-- **DNS**: el dominio está registrado en **GoDaddy** (vence el 2027-07-15), y desde el 2026-10-07 su DNS también está en GoDaddy (nameservers `ns59/ns60.domaincontrol.com`; antes eran `NS1/NS2.VIT.GOB.VE`). Los registros se editan en el panel DNS de GoDaddy. Registros que existían en el DNS de VIT antes del cambio (hay que mantenerlos en GoDaddy): `@` y `www` A `190.205.42.241`; `food` CNAME `a5924e7c39889ae0.vercel-dns-017.com`; `global` A `201.249.57.2`; TXT `@` `google-site-verification=DSBW2BubLo7_JXkjbkt4I7mn1SWF2SiuiBBupvXYuzY`; TXT `_vercel` `vc-domain-verify=food.ajedev.com,6b2c662c547704e51d94`; sin MX.
+- **DNS**: el dominio está registrado en **GoDaddy** (vence el 2027-07-15), y desde el 2026-10-07 su DNS también está en GoDaddy (nameservers `ns59/ns60.domaincontrol.com`; antes eran `NS1/NS2.VIT.GOB.VE`). Los registros se editan en el panel DNS de GoDaddy. Registros que existían en el DNS de VIT antes del cambio (hay que mantenerlos en GoDaddy): `@` y `www` A `190.205.42.241`; `food` CNAME `a5924e7c39889ae0.vercel-dns-017.com`; `global` A `201.249.57.2`; TXT `@` `google-site-verification=DSBW2BubLo7_JXkjbkt4I7mn1SWF2SiuiBBupvXYuzY`; TXT `_vercel` `vc-domain-verify=food.ajedev.com,6b2c662c547704e51d94`; sin MX en `@`. Para el formulario se añaden los registros de **Resend** (DKIM TXT `resend._domainkey`, MX y TXT SPF en el subdominio `send`, DMARC `_dmarc` opcional): no borrarlos al migrar `@`/`www`.
 - `Dockerfile`, `docker-compose.yml` y `nginx/` son un intento de autohospedaje que **no se usa** (`portafolio.ajedev.com` no responde). `output: "standalone"` en `next.config.mjs` existe por ese Dockerfile; Vercel lo ignora.
-- `.env` existe pero está vacío y está ignorado por git.
+- Variables (ver `.env.example`; `.env` está ignorado por git): `RESEND_API_KEY`, `CONTACT_FROM` (remitente en el dominio verificado, p. ej. `ajedev <formulario@ajedev.com>`), `CONTACT_TO` (opcional; por defecto `contactData.email`). Cargarlas también en Vercel (Production y Preview).
 
 ## Contenido de referencia (producción, ajedev.com)
 
@@ -127,7 +127,7 @@ Confirmado por el usuario (2026-10-07): ofrece todos los servicios listados "y m
 
 ## Pendientes conocidos
 
-1. **Formulario de contacto**: no envía nada. Implementar con react-hook-form + zod y un Route Handler / Server Action (o servicio de email como Resend/SMTP) con variables en `.env`. Mientras tanto, el email y el teléfono de `/contact` son enlaces `mailto:`/`tel:`.
+1. **Formulario de contacto**: implementado con Resend (`components/Form.jsx` → Route Handler `app/api/contact/route.js`, esquema en `app/lib/contactSchema.js`, honeypot + límite por IP en memoria). Llega a `CONTACT_TO` con `replyTo` del visitante. Falta verificar `ajedev.com` en Resend y cargar las variables en Vercel. El email visible (`mailto:`) se mantiene.
 2. **Reseñas**: `Reviews` está oculto en la home porque solo tiene lorem ipsum; volver a añadirlo cuando haya testimonios reales (no inventarlos).
 3. **Capturas**: las imágenes de `public/work/projects/` son las de producción (400×400). Conviene reemplazarlas por capturas más grandes. Las antiguas `public/work/1-4.png` ya no se usan.
 4. **GitHub**: ningún proyecto tiene `github` en `projectsData`; añadir los repos públicos que existan.
