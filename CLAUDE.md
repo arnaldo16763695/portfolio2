@@ -127,7 +127,7 @@ Confirmado por el usuario (2026-10-07): ofrece todos los servicios listados "y m
 
 ## Pendientes conocidos
 
-1. **Formulario de contacto**: implementado con Resend (`components/Form.jsx` → Route Handler `app/api/contact/route.js`, esquema en `app/lib/contactSchema.js`, honeypot + límite por IP en memoria). Llega a `CONTACT_TO` con `replyTo` del visitante. Falta verificar `ajedev.com` en Resend y cargar las variables en Vercel. El email visible (`mailto:`) se mantiene.
+1. **Formulario de contacto**: implementado con Resend (`components/Form.jsx` → Route Handler `app/api/contact/route.js`, esquema en `app/lib/contactSchema.js`, honeypot + límite por IP en memoria). Llega a `CONTACT_TO` con `replyTo` del visitante. Funcionando en producción desde el 2026-12-02 (dominio `ajedev.com` verificado en Resend, variables cargadas en Vercel). El email visible (`mailto:`) se mantiene.
 2. **Reseñas**: `Reviews` está oculto en la home porque solo tiene lorem ipsum; volver a añadirlo cuando haya testimonios reales (no inventarlos).
 3. **Capturas**: las imágenes de `public/work/projects/` son las de producción (400×400). Conviene reemplazarlas por capturas más grandes. Las antiguas `public/work/1-4.png` ya no se usan.
 4. **GitHub**: ningún proyecto tiene `github` en `projectsData`; añadir los repos públicos que existan.
