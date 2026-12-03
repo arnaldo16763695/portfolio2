@@ -132,5 +132,5 @@ Confirmado por el usuario (2026-10-07): ofrece todos los servicios listados "y m
 3. **Capturas**: las imágenes de `public/work/projects/` son las de producción (400×400). Conviene reemplazarlas por capturas más grandes. Las antiguas `public/work/1-4.png` ya no se usan.
 4. **GitHub**: ningún proyecto tiene `github` en `projectsData`; añadir los repos públicos que existan.
 5. **Despliegue**: apuntar ajedev.com a Vercel (ver sección Despliegue). Decidir si se eliminan `Dockerfile`, `docker-compose.yml` y `nginx/`. `metadataBase` en `layout.jsx` ya apunta a `https://ajedev.com`. Al publicar, revisar que los enlaces de proyectos funcionen: el 2026-10-07 `food.ajedev.com` respondía 500 y `global.ajedev.com` fallaba en SSL.
-6. Añadir `sitemap.js` y `robots.js` en `app/` para el SEO (incluir las URLs traducidas de `pathnames`, p. ej. `/es/redes`).
+6. SEO: hecho. Cada página define su metadata con `pageMetadata()` de `app/lib/seo.js` (canonical propio + hreflang en/es/fr/x-default, que se calculan desde `pathnames`). El layout no declara canonical, para que ninguna página herede el de la home. `app/sitemap.js` y `app/robots.js` recorren `routing.pathnames`. Una página nueva necesita su `generateMetadata` con `pageMetadata`.
 7. Reemplazar el `README.md` genérico de create-next-app.

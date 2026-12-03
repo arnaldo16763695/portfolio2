@@ -16,28 +16,16 @@ import {
   MapPin,
 } from "lucide-react";
 import { RiWhatsappFill } from "react-icons/ri";
-import { Link, getPathname } from "@/i18n/routing";
+import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import NetworkDiagram from "@/components/NetworkDiagram";
 import { whatsappLink } from "@/app/lib/data";
+import { pageMetadata } from "@/app/lib/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale, namespace: "Networks.meta" });
-  const path = (l) => getPathname({ locale: l, href: "/networks" });
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: {
-      canonical: path(locale),
-      languages: { en: path("en"), es: path("es"), fr: path("fr") },
-    },
-    openGraph: {
-      title: t("title"),
-      description: t("description"),
-      url: path(locale),
-    },
-  };
+  return pageMetadata({ locale, href: "/networks", title: t("title"), description: t("description") });
 }
 
 const services = [

@@ -13,7 +13,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
-const SITE_URL = "https://ajedev.com";
+import { SITE_URL } from "@/app/lib/seo";
 
 export async function generateMetadata({ params: { locale } }) {
   const t = await getTranslations({ locale, namespace: 'Metadata' });
@@ -24,19 +24,8 @@ export async function generateMetadata({ params: { locale } }) {
       template: `%s | ajedev`,
     },
     description: t('description'),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: `/${locale}`,
-      siteName: 'ajedev',
-      locale,
-      type: 'website',
-      images: ['/hero/developer.png'],
-    },
+    // canonical, hreflang y Open Graph los define cada página con pageMetadata (app/lib/seo.js),
+    // para que ninguna herede el canonical de la home
   };
 }
 

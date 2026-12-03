@@ -3,6 +3,13 @@ import { MailIcon, HomeIcon, PhoneIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { RiWhatsappFill } from "react-icons/ri";
 import { contactData, whatsappLink } from "@/app/lib/data";
+import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/app/lib/seo";
+
+export async function generateMetadata({ params: { locale } }) {
+  const t = await getTranslations({ locale, namespace: "Contact" });
+  return pageMetadata({ locale, href: "/contact", title: t("lest-work"), description: t("contact-description") });
+}
 
 const ContactPage = () => {
   const t = useTranslations('Contact')

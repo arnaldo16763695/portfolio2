@@ -10,6 +10,8 @@ const nextConfig = {
     return [
       // URL antigua del CV (antes de tener un PDF por idioma)
       { source: "/Curriculum-Arnaldo.pdf", destination: "/cv/Arnaldo-Espinoza-CV-es.pdf", permanent: true },
+      // URL del CV en el sitio HTML antiguo (Search Console la reporta como 404)
+      { source: "/assets/Curriculum-Arnaldo.pdf", destination: "/cv/Arnaldo-Espinoza-CV-es.pdf", permanent: true },
     ];
   },
 };
