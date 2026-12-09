@@ -58,7 +58,7 @@ const ContactPage = () => {
             </a>
           </div>
           <div>
-            <Form />
+            <Form turnstileSiteKey={process.env.TURNSTILE_SITE_KEY} />
           </div>
         </div>
       </div>

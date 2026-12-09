@@ -243,7 +243,10 @@
     "name-long": "El nombre es demasiado largo.",
     "email-invalid": "Escribe un correo electrónico válido.",
     "message-short": "El mensaje debe tener al menos 10 caracteres.",
-    "message-long": "El mensaje es demasiado largo (máximo 2000 caracteres)."
+    "message-long": "El mensaje es demasiado largo (máximo 2000 caracteres).",
+    "captcha-required": "Completa la verificación de seguridad antes de enviar.",
+    "captcha-failed": "No se pudo comprobar la verificación de seguridad. Vuelve a intentarlo.",
+    "captcha-error": "No se pudo cargar la verificación de seguridad. Recarga la página o escríbeme por WhatsApp."
   },
   "Footer": {
     "rights": "Todos los derechos reservados."

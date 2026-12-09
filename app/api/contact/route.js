@@ -30,6 +30,28 @@ const escapeHtml = (str) =>
 
 const fail = (error, status) => NextResponse.json({ ok: false, error }, { status });
 
+// Verifica el token de Cloudflare Turnstile. Devuelve true si es válido.
+const TURNSTILE_ACTION = "contact";
+const verifyTurnstile = async (token, ip, secret) => {
+  if (!token) return false;
+  const form = new FormData();
+  form.append("secret", secret);
+  form.append("response", token);
+  if (ip !== "unknown") form.append("remoteip", ip);
+  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    body: form,
+    cache: "no-store",
+  });
+  const result = await res.json();
+  if (!result.success) {
+    console.warn("[contacto] Turnstile rechazado:", result["error-codes"]);
+    return false;
+  }
+  // el token debe venir del widget de este formulario
+  return !result.action || result.action === TURNSTILE_ACTION;
+};
+
 export async function POST(request) {
   let body;
   try {
@@ -41,11 +63,27 @@ export async function POST(request) {
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) return fail("error", 400);
 
-  const { name, email, message, website } = parsed.data;
+  const { name, email, message, website, turnstileToken } = parsed.data;
   // bot: fingimos éxito sin enviar nada
   if (website) return NextResponse.json({ ok: true });
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+  // captcha: obligatorio si está configurada la clave secreta
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    try {
+      if (!(await verifyTurnstile(turnstileToken, ip, turnstileSecret))) {
+        return fail("captcha-failed", 400);
+      }
+    } catch (err) {
+      console.error("[contacto] Turnstile:", err);
+      return fail("error", 502);
+    }
+  } else if (process.env.TURNSTILE_SITE_KEY) {
+    console.warn("[contacto] falta TURNSTILE_SECRET_KEY: el captcha no se verifica en el servidor");
+  }
+
   if (isRateLimited(ip)) return fail("rate-limited", 429);
 
   const apiKey = process.env.RESEND_API_KEY;

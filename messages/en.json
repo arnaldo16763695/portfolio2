@@ -243,7 +243,10 @@
     "name-long": "The name is too long.",
     "email-invalid": "Enter a valid email address.",
     "message-short": "The message must be at least 10 characters long.",
-    "message-long": "The message is too long (2000 characters max)."
+    "message-long": "The message is too long (2000 characters max).",
+    "captcha-required": "Please complete the security check before sending.",
+    "captcha-failed": "The security check could not be verified. Please try again.",
+    "captcha-error": "The security check failed to load. Reload the page or reach me on WhatsApp."
   },
   "Footer": {
     "rights": "All rights reserved."

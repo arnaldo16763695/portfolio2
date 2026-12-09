@@ -8,4 +8,6 @@ export const contactSchema = z.object({
   message: z.string().trim().min(10, "message-short").max(2000, "message-long"),
   // honeypot: los humanos no lo ven; la Server Action descarta el envío si trae contenido
   website: z.string().optional(),
+  // token de Cloudflare Turnstile; lo añade el formulario al enviar y lo verifica el servidor
+  turnstileToken: z.string().max(2048).optional(),
 });

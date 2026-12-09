@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -9,14 +9,20 @@ import { Textarea } from "@/components/ui/textarea";
 import { User, MailIcon, ArrowRightIcon, MessageSquare } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { contactSchema } from "@/app/lib/contactSchema";
+import Turnstile from "@/components/Turnstile";
+
 
 const FieldError = ({ message }) =>
   message ? <p className="text-sm text-destructive">{message}</p> : null;
 
-const Form = () => {
+// turnstileSiteKey: clave pública de Cloudflare Turnstile (la pasa la página); sin ella no hay captcha
+const Form = ({ turnstileSiteKey }) => {
   const t = useTranslations('Form-contact')
   // estado del envío: null | "success" | clave de error
   const [status, setStatus] = useState(null);
+  // token del captcha (de un solo uso: se renueva tras cada envío)
+  const [captchaToken, setCaptchaToken] = useState("");
+  const turnstileRef = useRef(null);
   const {
     register,
     handleSubmit,
@@ -29,11 +35,15 @@ const Form = () => {
 
   const onSubmit = async (data) => {
     setStatus(null);
+    if (turnstileSiteKey && !captchaToken) {
+      setStatus("captcha-required");
+      return;
+    }
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, turnstileToken: captchaToken }),
       });
       const res = await response.json().catch(() => ({ ok: false }));
       if (response.ok && res.ok) {
@@ -44,6 +54,12 @@ const Form = () => {
       }
     } catch {
       setStatus("error");
+    } finally {
+      // el token ya se consumió en el servidor: pedir uno nuevo
+      if (turnstileSiteKey) {
+        setCaptchaToken("");
+        turnstileRef.current?.reset();
+      }
     }
   };
 
@@ -77,6 +93,23 @@ const Form = () => {
         </div>
         <FieldError message={errors.message && t(errors.message.message)} />
       </div>
+      {/* captcha de Cloudflare */}
+      {turnstileSiteKey && (
+        <Turnstile
+          ref={turnstileRef}
+          siteKey={turnstileSiteKey}
+          action="contact"
+          onVerify={(token) => {
+            setCaptchaToken(token);
+            setStatus((s) => (s?.startsWith("captcha") ? null : s));
+          }}
+          onExpire={() => setCaptchaToken("")}
+          onError={() => {
+            setCaptchaToken("");
+            setStatus("captcha-error");
+          }}
+        />
+      )}
       <Button type="submit" disabled={isSubmitting} className='flex items-center max-w-[166px] gap-x-1'>
         {isSubmitting ? t('sending') : t('send')}
         <ArrowRightIcon size={20}/>
